@@ -1,8 +1,9 @@
+<!-- eslint-disable sonarjs/no-hardcoded-ip -->
 <template>
   <div class="subnet-calculator">
     <div class="calculator-card">
       <h2 class="calculator-title">Калькулятор подсетей</h2>
-      
+
       <div class="input-group">
         <label class="input-label" for="ip-address">IP адрес:</label>
         <input
@@ -11,58 +12,41 @@
           type="text"
           placeholder="192.168.1.150"
           class="ip-input"
-          :class="{ 'input-error': !isIpValid }"
+          :class="{ 'input-error': !ipValid && ipAddress }"
           @keyup.enter="calculate"
         />
-        <div v-if="!isIpValid && ipAddress" class="error-message">
-          Неверный формат IP адреса
-        </div>
+        <div v-if="!ipValid && ipAddress" class="error-message">Неверный формат IP адреса</div>
       </div>
 
       <div class="input-group">
         <label class="input-label" for="subnet-mask">Сетевая маска:</label>
-        <select
-          id="subnet-mask"
-          v-model="selectedMask"
-          class="mask-select"
-        >
-          <option
-            v-for="option in SUBNET_MASK_OPTIONS"
-            :key="option.value"
-            :value="option.value"
-          >
+        <select id="subnet-mask" v-model="selectedMask" class="mask-select">
+          <option v-for="option in SUBNET_MASK_OPTIONS" :key="option.value" :value="option.value">
             {{ option.label }}
           </option>
         </select>
       </div>
-
-      <button
-        class="calculate-button"
-        :disabled="!canCalculate"
-        @click="calculate"
-      >
-        Рассчитать
-      </button>
+      <button type="button" class="calculate-button" :disabled="!canCalculate" @click="calculate">Рассчитать</button>
 
       <div v-if="showResults" class="results-section">
         // eslint-disable-next-line prettier/prettier
         <h3 class="results-title">Результаты расчета:</h3>
-        
+
         <div class="result-item">
           <span class="result-label">IP адрес:</span>
           <span class="result-value">{{ results.ip }}</span>
         </div>
-        
+
         <div class="result-item">
           <span class="result-label">Маска подсети:</span>
           <span class="result-value">{{ results.mask }}</span>
         </div>
-        
+
         <div class="result-item">
           <span class="result-label">Адрес сети:</span>
           <span class="result-value highlight">{{ results.networkAddress }}</span>
         </div>
-        
+
         <div class="result-item">
           <span class="result-label">Количество адресов:</span>
           <span class="result-value highlight">{{ results.addressesCount }}</span>
@@ -73,38 +57,40 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive } from 'vue'
-import { SUBNET_MASK_OPTIONS } from '../constants/subnetMasks'
-import { isIpValid, getNetworkAddress, getAddressesCount } from '../utils/ipCalculator'
+import { ref, computed, reactive } from 'vue';
+import { SUBNET_MASK_OPTIONS } from '../constants/subnetMasks';
+import { isIpValid as validateIp, getNetworkAddress, getAddressesCount } from '../utils/ipCalculator';
 
-const ipAddress = ref('192.168.1.150')
-const selectedMask = ref('255.255.255.0')
-const showResults = ref(false)
+// eslint-disable-next-line sonarjs/no-hardcoded-ip
+const ipAddress = ref('192.168.1.150');
+// eslint-disable-next-line sonarjs/no-hardcoded-ip
+const selectedMask = ref('255.255.255.0');
+const showResults = ref(false);
 
 const results = reactive({
   ip: '',
   mask: '',
   networkAddress: '',
-  addressesCount: 0
-})
+  addressesCount: 0,
+});
 
-const isIpValid = computed(() => {
-  return ipAddress.value ? isIpValid(ipAddress.value) : false
-})
+const ipValid = computed(() => {
+  return ipAddress.value ? validateIp(ipAddress.value) : false;
+});
 
 const canCalculate = computed(() => {
-  return isIpValid.value && selectedMask.value
-})
+  return ipValid.value && selectedMask.value;
+});
 
 function calculate() {
-  if (!canCalculate.value) return
+  if (!canCalculate.value) return;
 
-  results.ip = ipAddress.value
-  results.mask = selectedMask.value
-  results.networkAddress = getNetworkAddress(ipAddress.value, selectedMask.value)
-  results.addressesCount = getAddressesCount(selectedMask.value)
-  
-  showResults.value = true
+  results.ip = ipAddress.value;
+  results.mask = selectedMask.value;
+  results.networkAddress = getNetworkAddress(ipAddress.value, selectedMask.value);
+  results.addressesCount = getAddressesCount(selectedMask.value);
+
+  showResults.value = true;
 }
 </script>
 
@@ -112,7 +98,6 @@ function calculate() {
 .subnet-calculator {
   max-width: 500px;
   margin: 0 auto;
-  padding: 20px;
 }
 
 .calculator-card {

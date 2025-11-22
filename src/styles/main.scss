@@ -1,21 +1,17 @@
 :root {
-  /* Colors */
   --primary-color: #3b82f6;
   --primary-hover: #2563eb;
   --error-color: #ef4444;
   --disabled-color: #9ca3af;
   
-  /* Background colors */
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
   --card-bg: #ffffff;
   --input-bg: #ffffff;
   
-  /* Text colors */
   --text-primary: #1f2937;
   --text-secondary: #6b7280;
   
-  /* Border colors */
   --border-color: #d1d5db;
   --border-light: #e5e7eb;
 }
@@ -37,7 +33,6 @@ body {
   min-height: 100vh;
 }
 
-/* Utility classes */
 .flex {
   display: flex;
 }

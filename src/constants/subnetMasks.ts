@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-hardcoded-ip */
 export interface SubnetMaskOption {
   value: string;
   label: string;
@@ -36,5 +37,5 @@ export const SUBNET_MASK_OPTIONS: SubnetMaskOption[] = [
   { value: '255.255.255.248', label: '29/255.255.255.248', cidr: 29 },
   { value: '255.255.255.252', label: '30/255.255.255.252', cidr: 30 },
   { value: '255.255.255.254', label: '31/255.255.255.254', cidr: 31 },
-  { value: '255.255.255.255', label: '32/255.255.255.255', cidr: 32 }
+  { value: '255.255.255.255', label: '32/255.255.255.255', cidr: 32 },
 ];
